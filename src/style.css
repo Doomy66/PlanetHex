@@ -1708,3 +1708,12 @@ body.resizing { cursor: col-resize; user-select: none; }
 .sec-polities { display: flex; flex-direction: column; gap: 4px; }
 .sec-polity { display: flex; align-items: center; gap: 7px; }
 .sec-swatch { width: 28px; height: 8px; flex: none; }
+
+/* The other Traveller applications, each with a line on what it is. */
+.others { width: min(600px, 100%); }
+.others ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 26px; text-align: left; }
+@media (max-width: 560px) { .others ul { grid-template-columns: 1fr; } }
+.others { color: var(--muted); }
+.others a { color: var(--muted); text-decoration: none; border-bottom: 1px solid #3a404b; }
+.others a:hover { color: var(--text); border-bottom-color: var(--accent); }
+.others li span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; color: #6a7280; }
