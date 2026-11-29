@@ -3895,17 +3895,29 @@ function paintClaim(at: string): void {
   const held = hexOverride(subDoc, at);
   const world = subsector?.worlds.find((one) => one.at === at);
   const now = held?.claim ?? world?.allegiance ?? "";
-  if (now === claimingFor) {
-    // Handing it back. Where the world would claim it again, that has to be
-    // said out loud; where it would not, the override is simply taken away.
-    if ((world?.allegiance ?? "") === claimingFor) setHexOverride(subDoc, at, "claim", "");
-    else clearHexOverride(subDoc, at, "claim");
-  } else if ((world?.allegiance ?? "") === claimingFor) {
-    // It already belongs to this polity by its world, so there is nothing to
-    // write: an override agreeing with what is there says nothing. 5.3.1.
-    clearHexOverride(subDoc, at, "claim");
+
+  if (now !== claimingFor) {
+    // Taking it. A hex with a world in it changes hands by changing whose the
+    // world is, because that is what claiming a system means and it is the
+    // column every other view reads. A hex with nothing in it has no world to
+    // own, so the claim itself is the only thing that can say who holds it.
+    if (world !== undefined) {
+      setHexOverride(subDoc, at, "allegiance", claimingFor);
+      // The allegiance now says it, so a claim saying the same says nothing.
+      clearHexOverride(subDoc, at, "claim");
+    } else {
+      setHexOverride(subDoc, at, "claim", claimingFor);
+    }
   } else {
-    setHexOverride(subDoc, at, "claim", claimingFor);
+    // Handing it back: whatever this polity was given here, taken off again.
+    clearHexOverride(subDoc, at, "claim");
+    if (held?.allegiance !== undefined) clearHexOverride(subDoc, at, "allegiance");
+    // What it falls back to may be this polity all over again - a canon world
+    // the import marked theirs, or one the dice gave them. Then the hex is
+    // kept out of the frontier by saying so, which is the world-outside-its-
+    // own-border of 5.3.9.1 and the only thing left that can say it.
+    const after = subsectorOf(subDoc).worlds.find((one) => one.at === at);
+    if ((after?.allegiance ?? "") === claimingFor) setHexOverride(subDoc, at, "claim", "");
   }
   // Painting a polity's ground is asking to see where it is, so a row that was
   // not drawing a frontier starts. Without this, claiming a hex for an

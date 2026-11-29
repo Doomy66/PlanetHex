@@ -315,7 +315,11 @@ This document is the shell. [PlanetSpec.md](PlanetSpec.md) specifies a planet, [
 
 9.5.4 **Empty hexes are claimed by hand**, in a claim mode on the subsector map: pick a polity, then click hexes to take them in and click again to hand them back. A polity holds the space between its worlds and no world marks it, so the worlds alone would draw a frontier full of holes. A hex the fill of 8.8.1 already encloses needs no claim.
 
-9.5.4.1 A claim can also be taken off a hex the worlds would claim, because a world sitting outside its own polity's border is a thing published maps do.
+9.5.4.1 **Claiming a hex that holds a world changes whose the world is.** That is what claiming a system means, and the allegiance column is what every other view reads: a referee who paints a run of hexes for their own power and then finds those worlds still owned by somebody else has been given a line on a map and nothing behind it. The claim itself is then not written, because the allegiance already says it.
+
+9.5.4.1.1 A hex with nothing in it has no world to own, so there the claim is the only thing that can say who holds it. That is the ordinary case for the space between a polity's worlds.
+
+9.5.4.1.2 Handing a hex back takes off whatever was given. Where what it falls back to is the same polity again — a canon world the import marked theirs, or one the dice gave them — the hex is kept out of the frontier by an unclaim, which is the world-outside-its-own-border of the subsector spec 5.3.9.1 and the only thing left that can say it.
 
 9.5.4.2 A click in claim mode does both: it paints the hex and then selects it. Painting alone looked like a map that had stopped responding — the panel stayed on whatever hex was open when the mode went on, so every click read as a click that had not registered.
 

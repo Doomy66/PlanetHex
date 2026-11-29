@@ -6,6 +6,14 @@ user. Dates are the day the release was tagged.
 
 ## Unreleased
 
+- **Claiming a system now changes whose it is.** Claiming only drew the border
+  round a hex and left the world's allegiance alone, so painting a run of hexes
+  for your own power gave you a line on the map with nothing behind it — the
+  worlds inside it still belonged to somebody else, and every readout said so.
+  A claimed hex that holds a world now takes that polity's allegiance, and the
+  claim is not written separately because the allegiance already says it. An
+  empty hex has no world to own, so there the claim is still what marks it.
+  Handing a hex back takes off whatever was given. App spec 9.5.4.1.
 - **A billion people are shouted on the sector map too.** A world with a
   population digit of 9 or more has its name drawn in capitals, which is how
   every Traveller map writes one — the subsector map has always done it and the

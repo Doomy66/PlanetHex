@@ -316,6 +316,8 @@ Nothing is marked Red by generation.
 
 5.3.9.3 It is the one override an empty hex carries on its own, which is why it is read off the overrides rather than off the worlds.
 
+5.3.9.4 So a claim is written for an empty hex and an allegiance for a hex with a world in it. Both put the hex inside the frontier; what differs is that a world can be owned and empty space cannot. [AppSpec.md](AppSpec.md) 9.5.4.1.
+
 5.3.8 PBG is overridable for the same reason the profile is, and it reaches further: the system below reads it before it lays its orbits out, because it says how many belts and gas giants there are to place. Gas giants are where a ship refuels, so a wrong third digit is a wrong answer to a question players actually ask. Three digits or nothing — half a figure is somebody mid-typing, and a system should not lose its gas giants to a keystroke.
 
 5.3.5 A hex also stores the seed of the system in it, where the referee has rolled a different one. A hex's system seed is derived from the subsector's under 3.1.3 and that is what the hex holds until somebody deliberately replaces it; storing the replacement is what keeps the subsector and the system view agreeing about what is in the hex.
