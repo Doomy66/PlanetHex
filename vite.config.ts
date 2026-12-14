@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
@@ -17,4 +18,8 @@ export default defineConfig({
   // from a root and needs nothing configured to do it.
   base: "./",
   server: { port: 5173 },
+  // The generator tests build whole planets synchronously, and the slowest take
+  // well over vitest's 5 s default under a full parallel run. Vitest 2 never
+  // enforced that limit on a synchronous test; vitest 3 does.
+  test: { testTimeout: 60_000 },
 });
